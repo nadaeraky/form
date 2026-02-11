@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نموذج التسجيل - نظام إدارة الطلاب</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --color-primary: #1a237e;
+        --color-primary-light: #3949ab;
+        --color-primary-dark: #0d1642;
+        --color-secondary: #f59e0b;
+        --color-secondary-light: #fbbf24;
+        --color-accent: #6366f1;
+        --color-text-dark: #1f2937;
+        --color-text-medium: #4b5563;
+        --color-text-light: #9ca3af;
+        --color-background: #f9fafb;
+        --color-white: #ffffff;
+        --color-gray-50: #f9fafb;
+        --color-gray-100: #f3f4f6;
+        --color-gray-200: #e5e7eb;
+        --color-success: #10b981;
+        --color-error: #ef4444;
+        --color-warning: #f59e0b;
+        --font-primary: "Cairo", sans-serif;
+        --font-secondary: "Tajawal", sans-serif;
+        --spacing-xs: 0.25rem;
+        --spacing-sm: 0.5rem;
+        --spacing-md: 1rem;
+        --spacing-lg: 1.5rem;
+        --spacing-xl: 2rem;
+        --spacing-2xl: 3rem;
+        --spacing-3xl: 4rem;
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md:
+          0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --shadow-xl:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        --radius-sm: 0.375rem;
+        --radius-md: 0.5rem;
+        --radius-lg: 0.75rem;
+        --radius-xl: 1rem;
+        --radius-2xl: 1.5rem;
+        --radius-full: 9999px;
+        --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      html {
+        font-size: 16px;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-primary);
+        line-height: 1.6;
+        color: var(--color-text-dark);
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: var(--spacing-xl) var(--spacing-md);
+        direction: rtl;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .form-wrapper {
+        background: var(--color-white);
+        border-radius: var(--radius-2xl);
+        box-shadow: var(--shadow-2xl);
+        overflow: hidden;
+      }
+
+      .form-header {
+        background: linear-gradient(
+          135deg,
+          var(--color-primary) 0%,
+          var(--color-primary-light) 100%
+        );
+        color: var(--color-white);
+        padding: var(--spacing-2xl) var(--spacing-xl);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .form-header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 70%
+        );
+        animation: pulse 8s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.8;
+        }
+      }
+
+      .form-header h1 {
+        font-family: var(--font-secondary);
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: var(--spacing-sm);
+        position: relative;
+        z-index: 1;
+        color: var(--color-white);
+      }
+
+      .form-header p {
+        font-size: 1rem;
+        opacity: 0.95;
+        position: relative;
+        z-index: 1;
+      }
+
+      .form-body {
+        padding: var(--spacing-2xl) var(--spacing-xl);
+      }
+
+      .form-section {
+        margin-bottom: var(--spacing-2xl);
+      }
+
+      .section-title {
+        font-family: var(--font-secondary);
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--color-primary);
+        margin-bottom: var(--spacing-lg);
+        padding-bottom: var(--spacing-sm);
+        border-bottom: 3px solid var(--color-secondary);
+        display: inline-block;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: var(--spacing-lg);
+      }
+
+      .form-grid.full-width {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: var(--color-text-dark);
+        font-size: 0.938rem;
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+      }
+
+      .required {
+        color: var(--color-error);
+        font-weight: 700;
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        border: 2px solid var(--color-gray-200);
+        border-radius: var(--radius-md);
+        font-family: var(--font-primary);
+        font-size: 0.938rem;
+        color: var(--color-text-dark);
+        transition: all var(--transition-base);
+        background-color: var(--color-white);
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.1);
+      }
+
+      .form-input:hover,
+      .form-select:hover,
+      .form-textarea:hover {
+        border-color: var(--color-primary-light);
+      }
+
+      .form-input.error,
+      .form-select.error,
+      .form-textarea.error {
+        border-color: var(--color-error);
+      }
+
+      .form-input.error:focus,
+      .form-select.error:focus,
+      .form-textarea.error:focus {
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+      }
+
+      .form-input.success,
+      .form-select.success,
+      .form-textarea.success {
+        border-color: var(--color-success);
+      }
+
+      .form-textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .error-message {
+        color: var(--color-error);
+        font-size: 0.813rem;
+        display: none;
+        margin-top: -0.25rem;
+      }
+
+      .error-message.show {
+        display: block;
+      }
+
+      .success-message {
+        color: var(--color-success);
+        font-size: 0.813rem;
+        display: none;
+      }
+
+      .success-message.show {
+        display: block;
+      }
+
+      .input-helper {
+        font-size: 0.813rem;
+        color: var(--color-text-light);
+      }
+
+      /* Radio & Checkbox Styles */
+      .radio-group,
+      .checkbox-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-md);
+      }
+
+      .radio-item,
+      .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        cursor: pointer;
+        padding: var(--spacing-sm) var(--spacing-md);
+        border: 2px solid var(--color-gray-200);
+        border-radius: var(--radius-md);
+        transition: all var(--transition-base);
+        background-color: var(--color-white);
+      }
+
+      .radio-item:hover,
+      .checkbox-item:hover {
+        border-color: var(--color-primary-light);
+        background-color: var(--color-gray-50);
+      }
+
+      .radio-item input[type="radio"],
+      .checkbox-item input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: var(--color-primary);
+      }
+
+      .radio-item.selected,
+      .checkbox-item.selected {
+        border-color: var(--color-primary);
+        background-color: rgba(26, 35, 126, 0.05);
+      }
+
+      /* File Upload Styles */
+      .file-upload-wrapper {
+        position: relative;
+        overflow: hidden;
+        display: inline-block;
+        width: 100%;
+      }
+
+      .file-upload-input {
+        position: absolute;
+        left: 0;
+        top: 0;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+      }
+
+      .file-upload-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-md);
+        padding: var(--spacing-xl);
+        border: 2px dashed var(--color-gray-200);
+        border-radius: var(--radius-md);
+        background-color: var(--color-gray-50);
+        cursor: pointer;
+        transition: all var(--transition-base);
+        text-align: center;
+      }
+
+      .file-upload-label:hover {
+        border-color: var(--color-primary);
+        background-color: rgba(26, 35, 126, 0.05);
+      }
+
+      .file-upload-icon {
+        font-size: 2rem;
+        color: var(--color-primary);
+      }
+
+      .file-upload-text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+      }
+
+      .file-upload-text strong {
+        color: var(--color-primary);
+        font-weight: 600;
+      }
+
+      .file-name {
+        margin-top: var(--spacing-sm);
+        padding: var(--spacing-sm) var(--spacing-md);
+        background-color: var(--color-gray-100);
+        border-radius: var(--radius-sm);
+        font-size: 0.875rem;
+        color: var(--color-text-medium);
+        display: none;
+      }
+
+      .file-name.show {
+        display: block;
+      }
+
+      /* Range Slider */
+      .range-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+      }
+
+      .range-value {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--spacing-sm) var(--spacing-md);
+        background-color: var(--color-gray-50);
+        border-radius: var(--radius-md);
+        font-weight: 600;
+        color: var(--color-primary);
+      }
+
+      input[type="range"] {
+        width: 100%;
+        height: 8px;
+        border-radius: var(--radius-full);
+        background: var(--color-gray-200);
+        outline: none;
+        -webkit-appearance: none;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--color-primary);
+        cursor: pointer;
+        box-shadow: var(--shadow-md);
+        transition: all var(--transition-base);
+      }
+
+      input[type="range"]::-webkit-slider-thumb:hover {
+        background: var(--color-primary-light);
+        transform: scale(1.1);
+        box-shadow: var(--shadow-lg);
+      }
+
+      input[type="range"]::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--color-primary);
+        cursor: pointer;
+        border: none;
+        box-shadow: var(--shadow-md);
+      }
+
+      /* Color Picker */
+      input[type="color"] {
+        width: 100%;
+        height: 60px;
+        border: 2px solid var(--color-gray-200);
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        transition: all var(--transition-base);
+      }
+
+      input[type="color"]:hover {
+        border-color: var(--color-primary);
+      }
+
+      /* Date & Time Inputs */
+      input[type="date"],
+      input[type="time"],
+      input[type="datetime-local"] {
+        cursor: pointer;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-sm);
+        padding: 0.875rem 1.75rem;
+        border: 2px solid transparent;
+        border-radius: var(--radius-lg);
+        font-weight: 600;
+        font-size: 0.938rem;
+        cursor: pointer;
+        transition: all var(--transition-base);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        font-family: var(--font-primary);
+      }
+
+      .btn::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.2);
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.6s,
+          height 0.6s;
+        z-index: -1;
+      }
+
+      .btn:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--color-primary) 0%,
+          var(--color-primary-light) 100%
+        );
+        color: var(--color-white);
+        box-shadow: var(--shadow-md);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+
+      .btn-secondary:hover {
+        background: var(--color-primary);
+        color: var(--color-white);
+      }
+
+      .form-actions {
+        display: flex;
+        gap: var(--spacing-md);
+        justify-content: center;
+        margin-top: var(--spacing-2xl);
+        padding-top: var(--spacing-xl);
+        border-top: 1px solid var(--color-gray-200);
+      }
+
+      /* Success Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal.show {
+        display: flex;
+      }
+
+      .modal-content {
+        background: var(--color-white);
+        padding: var(--spacing-2xl);
+        border-radius: var(--radius-xl);
+        max-width: 500px;
+        width: 90%;
+        text-align: center;
+        box-shadow: var(--shadow-2xl);
+        animation: slideIn 0.3s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateY(-50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .modal-icon {
+        font-size: 4rem;
+        color: var(--color-success);
+        margin-bottom: var(--spacing-md);
+      }
+
+      .modal-title {
+        font-family: var(--font-secondary);
+        font-size: 1.5rem;
+        color: var(--color-primary);
+        margin-bottom: var(--spacing-sm);
+      }
+
+      .modal-message {
+        color: var(--color-text-medium);
+        margin-bottom: var(--spacing-xl);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .form-header h1 {
+          font-size: 1.5rem;
+        }
+
+        .form-body {
+          padding: var(--spacing-lg);
+        }
+
+        .radio-group,
+        .checkbox-group {
+          flex-direction: column;
+        }
+      }
+
+      /* Loading Spinner */
+      .spinner {
+        display: none;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top-color: var(--color-white);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .btn-primary.loading .spinner {
+        display: inline-block;
+      }
+
+      .btn-primary.loading span {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="form-wrapper">
+        <div class="form-header">
+          <h1>نموذج تسجيل الطلاب</h1>
+          <p>برجاء ملء جميع البيانات المطلوبة بدقة</p>
+        </div>
+
+        <form id="studentForm" class="form-body" novalidate>
+          <!-- Personal Information Section -->
+          <div class="form-section">
+            <h2 class="section-title">البيانات الشخصية</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">
+                  الاسم الكامل <span class="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  class="form-input"
+                  placeholder="أدخل الاسم الكامل"
+                  required
+                  minlength="3"
+                />
+                <span class="error-message" data-error="fullName"
+                  >يرجى إدخال اسم صحيح (3 أحرف على الأقل)</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  الرقم القومي <span class="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="nationalId"
+                  name="nationalId"
+                  class="form-input"
+                  placeholder="أدخل الرقم القومي (14 رقم)"
+                  required
+                  pattern="[0-9]{14}"
+                  maxlength="14"
+                />
+                <span class="input-helper">يجب أن يتكون من 14 رقم</span>
+                <span class="error-message" data-error="nationalId"
+                  >الرقم القومي يجب أن يتكون من 14 رقم</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  البريد الإلكتروني <span class="required">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-input"
+                  placeholder="example@domain.com"
+                  required
+                />
+                <span class="error-message" data-error="email"
+                  >يرجى إدخال بريد إلكتروني صحيح</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  رقم الهاتف <span class="required">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  class="form-input"
+                  placeholder="01xxxxxxxxx"
+                  required
+                  pattern="01[0-9]{9}"
+                  maxlength="11"
+                />
+                <span class="input-helper">مثال: 01012345678</span>
+                <span class="error-message" data-error="phone"
+                  >رقم الهاتف يجب أن يبدأ بـ 01 ويتكون من 11 رقم</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  تاريخ الميلاد <span class="required">*</span>
+                </label>
+                <input
+                  type="date"
+                  id="birthDate"
+                  name="birthDate"
+                  class="form-input"
+                  required
+                />
+                <span class="error-message" data-error="birthDate"
+                  >يرجى إدخال تاريخ الميلاد</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  العمر <span class="required">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="age"
+                  name="age"
+                  class="form-input"
+                  placeholder="أدخل العمر"
+                  required
+                  min="17"
+                  max="35"
+                />
+                <span class="error-message" data-error="age"
+                  >العمر يجب أن يكون بين 17 و 35 سنة</span
+                >
+              </div>
+            </div>
+
+            <div class="form-grid" style="margin-top: var(--spacing-lg)">
+              <div class="form-group">
+                <label class="form-label">
+                  النوع <span class="required">*</span>
+                </label>
+                <div class="radio-group">
+                  <label class="radio-item">
+                    <input type="radio" name="gender" value="male" required />
+                    <span>ذكر</span>
+                  </label>
+                  <label class="radio-item">
+                    <input type="radio" name="gender" value="female" required />
+                    <span>أنثى</span>
+                  </label>
+                </div>
+                <span class="error-message" data-error="gender"
+                  >يرجى اختيار النوع</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Academic Information Section -->
+          <div class="form-section">
+            <h2 class="section-title">البيانات الأكاديمية</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">
+                  الكود الجامعي <span class="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="studentCode"
+                  name="studentCode"
+                  class="form-input"
+                  placeholder="مثال: 2024010001"
+                  required
+                  pattern="[0-9]{10}"
+                  maxlength="10"
+                />
+                <span class="input-helper">يتكون من 10 أرقام</span>
+                <span class="error-message" data-error="studentCode"
+                  >الكود الجامعي يجب أن يتكون من 10 أرقام</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  القسم <span class="required">*</span>
+                </label>
+                <select
+                  id="department"
+                  name="department"
+                  class="form-select"
+                  required
+                >
+                  <option value="">اختر القسم</option>
+                  <option value="civil">هندسة مدنية</option>
+                  <option value="chemical">هندسة كيميائية</option>
+                  <option value="electronics">هندسة إلكترونيات واتصالات</option>
+                  <option value="basic-sciences">علوم أساسية</option>
+                </select>
+                <span class="error-message" data-error="department"
+                  >يرجى اختيار القسم</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  الفرقة الدراسية <span class="required">*</span>
+                </label>
+                <select
+                  id="academicYear"
+                  name="academicYear"
+                  class="form-select"
+                  required
+                >
+                  <option value="">إختر الفرقة</option>
+                  <option value="prep">إعدادي</option>
+                  <option value="first">الفرقة الأولى</option>
+                  <option value="second">الفرقة الثانية</option>
+                  <option value="third">الفرقة الثالثة</option>
+                  <option value="fourth">الفرقة الرابعة</option>
+                  <option value="fifth">الفرقة الخامسة</option>
+                </select>
+                <span class="error-message" data-error="academicYear"
+                  >يرجى اختيار الفرقة الدراسية</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"> المعدل التراكمي (GPA) </label>
+                <input
+                  type="number"
+                  id="gpa"
+                  name="gpa"
+                  class="form-input"
+                  placeholder="مثال: 3.5"
+                  min="0"
+                  max="4"
+                  step="0.01"
+                />
+                <span class="input-helper">من 0 إلى 4</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  سنة الالتحاق <span class="required">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="enrollmentYear"
+                  name="enrollmentYear"
+                  class="form-input"
+                  placeholder="مثال: 2024"
+                  required
+                  min="2010"
+                  max="2026"
+                />
+                <span class="error-message" data-error="enrollmentYear"
+                  >يرجى إدخال سنة صحيحة</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  نظام الدراسة <span class="required">*</span>
+                </label>
+                <div class="radio-group">
+                  <label class="radio-item">
+                    <input
+                      type="radio"
+                      name="studySystem"
+                      value="credit"
+                      required
+                    />
+                    <span>نظام الساعات المعتمدة</span>
+                  </label>
+                  <label class="radio-item">
+                    <input
+                      type="radio"
+                      name="studySystem"
+                      value="annual"
+                      required
+                    />
+                    <span>نظام سنوي</span>
+                  </label>
+                </div>
+                <span class="error-message" data-error="studySystem"
+                  >يرجى اختيار نظام الدراسة</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills & Interests Section -->
+          <div class="form-section">
+            <h2 class="section-title">المهارات والأهتمامات</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label"> اللغات </label>
+                <div class="checkbox-group">
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="languages" value="arabic" />
+                    <span>العربية</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="languages" value="english" />
+                    <span>الإنجليزية</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="languages" value="french" />
+                    <span>الفرنسية</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"> البرامج التقنية </label>
+                <div class="checkbox-group">
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="software" value="autocad" />
+                    <span>AutoCAD</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="software" value="matlab" />
+                    <span>MATLAB</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="software" value="solidworks" />
+                    <span>VS Code</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="software" value="office" />
+                    <span>Word</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid" style="margin-top: var(--spacing-lg)">
+              <div class="form-group">
+                <label class="form-label"> مستوى اللغة الإنجليزية </label>
+                <div class="range-wrapper">
+                  <div class="range-value">
+                    <span>مبتدئ</span>
+                    <span id="englishLevelValue">متوسط</span>
+                    <span>ممتاز</span>
+                  </div>
+                  <input
+                    type="range"
+                    id="englishLevel"
+                    name="englishLevel"
+                    min="0"
+                    max="100"
+                    value="50"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Documents Section -->
+          <div class="form-section">
+            <h2 class="section-title">المستندات المطلوبة</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">
+                  صورة شخصية <span class="required">*</span>
+                </label>
+                <div class="file-upload-wrapper">
+                  <input
+                    type="file"
+                    id="photo"
+                    name="photo"
+                    class="file-upload-input"
+                    accept="image/*"
+                    required
+                  />
+                  <label for="photo" class="file-upload-label">
+                    <!-- <div class="file-upload-icon"></div> -->
+                    <div class="file-upload-text">
+                      <strong>اضغط لرفع الصورة</strong>
+                      <span class="input-helper">JPG, PNG (حد أقصى 2MB)</span>
+                    </div>
+                  </label>
+                </div>
+                <div class="file-name" id="photoName"></div>
+                <span class="error-message" data-error="photo"
+                  >يرجى رفع صورة شخصية</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"> بطاقة الرقم القومي </label>
+                <div class="file-upload-wrapper">
+                  <input
+                    type="file"
+                    id="idCard"
+                    name="idCard"
+                    class="file-upload-input"
+                    accept="image/*,application/pdf"
+                  />
+                  <label for="idCard" class="file-upload-label">
+                    <!-- <div class="file-upload-icon"></div> -->
+                    <div class="file-upload-text">
+                      <strong>اضغط لرفع البطاقة</strong>
+                      <span class="input-helper">PDF, JPG, PNG</span>
+                    </div>
+                  </label>
+                </div>
+                <div class="file-name" id="idCardName"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"> السيرة الذاتية (CV) </label>
+                <div class="file-upload-wrapper">
+                  <input
+                    type="file"
+                    id="cv"
+                    name="cv"
+                    class="file-upload-input"
+                    accept=".pdf,.doc,.docx"
+                  />
+                  <label for="cv" class="file-upload-label">
+                    <!-- <div class="file-upload-icon"></div> -->
+                    <div class="file-upload-text">
+                      <strong>اضغط لرفع السيرة الذاتية</strong>
+                      <span class="input-helper">PDF, DOC, DOCX</span>
+                    </div>
+                  </label>
+                </div>
+                <div class="file-name" id="cvName"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Additional Information Section -->
+          <div class="form-section">
+            <h2 class="section-title">معلومات إضافية</h2>
+            <div class="form-grid full-width">
+              <div class="form-group">
+                <label class="form-label">
+                  العنوان <span class="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="address"
+                  name="address"
+                  class="form-input"
+                  placeholder="أدخل العنوان بالتفصيل"
+                  required
+                />
+                <span class="error-message" data-error="address"
+                  >يرجى إدخال العنوان</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  المدينة <span class="required">*</span>
+                </label>
+                <select id="city" name="city" class="form-select" required>
+                  <option value="">اختر المدينة</option>
+                  <option value="cairo">دمياط</option>
+                  <option value="giza">بورسعيد</option>
+                  <option value="alexandria">القاهرة</option>
+                  <option value="aswan">المنصورة</option>
+                </select>
+                <span class="error-message" data-error="city"
+                  >يرجى اختيار المدينة</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"> الموقع الإلكتروني الشخصي </label>
+                <input
+                  type="url"
+                  id="website"
+                  name="website"
+                  class="form-input"
+                  placeholder="https://example.com"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"> اللون المفضل </label>
+                <input
+                  type="color"
+                  id="favoriteColor"
+                  name="favoriteColor"
+                  value="#1a237e"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"> موعد التواصل المفضل </label>
+                <input
+                  type="time"
+                  id="contactTime"
+                  name="contactTime"
+                  class="form-input"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"> ملاحظات إضافية </label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  class="form-textarea"
+                  placeholder="اكتب أي ملاحظات أو معلومات إضافية هنا..."
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="terms" name="terms" required />
+                  <span
+                    >أوافق على <strong>الشروط والأحكام</strong> وسياسة الخصوصية
+                    <span class="required">*</span></span
+                  >
+                </label>
+                <span class="error-message" data-error="terms"
+                  >يجب الموافقة على الشروط والأحكام</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <span> إرسال النموذج</span>
+              <div class="spinner"></div>
+            </button>
+            <button type="reset" class="btn btn-secondary">إعادة تعيين</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-icon">✅</div>
+        <h2 class="modal-title">تم التسجيل بنجاح!</h2>
+        <p class="modal-message">
+          شكراً لك، تم استلام بياناتك بنجاح وسيتم مراجعتها قريباً.
+        </p>
+        <button class="btn btn-primary" onclick="closeModal()">حسناً</button>
+      </div>
+    </div>
+
+    <script>
+      // Form Elements
+      const form = document.getElementById("studentForm");
+      const modal = document.getElementById("successModal");
+
+      // File Upload Handlers
+      const fileInputs = {
+        photo: {
+          input: document.getElementById("photo"),
+          display: document.getElementById("photoName"),
+        },
+        idCard: {
+          input: document.getElementById("idCard"),
+          display: document.getElementById("idCardName"),
+        },
+        cv: {
+          input: document.getElementById("cv"),
+          display: document.getElementById("cvName"),
+        },
+      };
+
+      Object.keys(fileInputs).forEach((key) => {
+        const { input, display } = fileInputs[key];
+        input.addEventListener("change", (e) => {
+          if (e.target.files[0]) {
+            display.textContent = `📁 ${e.target.files[0].name}`;
+            display.classList.add("show");
+          } else {
+            display.classList.remove("show");
+          }
+        });
+      });
+
+      // Range Input
+      const englishLevel = document.getElementById("englishLevel");
+      const englishLevelValue = document.getElementById("englishLevelValue");
+
+      englishLevel.addEventListener("input", (e) => {
+        const value = e.target.value;
+        let level = "مبتدئ";
+        if (value > 70) level = "ممتاز";
+        else if (value > 40) level = "متوسط";
+        englishLevelValue.textContent = level;
+      });
+
+      // Radio & Checkbox Visual Feedback
+      document.querySelectorAll(".radio-item").forEach((item) => {
+        const radio = item.querySelector('input[type="radio"]');
+        radio.addEventListener("change", () => {
+          document
+            .querySelectorAll(`input[name="${radio.name}"]`)
+            .forEach((r) => {
+              r.closest(".radio-item").classList.remove("selected");
+            });
+          if (radio.checked) {
+            item.classList.add("selected");
+          }
+        });
+      });
+
+      document.querySelectorAll(".checkbox-item").forEach((item) => {
+        const checkbox = item.querySelector('input[type="checkbox"]');
+        checkbox.addEventListener("change", () => {
+          item.classList.toggle("selected", checkbox.checked);
+        });
+      });
+
+      // Form Validation
+      function validateField(field) {
+        const value = field.value.trim();
+        const fieldName = field.name;
+        const errorMsg = document.querySelector(`[data-error="${fieldName}"]`);
+        let isValid = true;
+
+        // Clear previous state
+        field.classList.remove("error", "success");
+        if (errorMsg) errorMsg.classList.remove("show");
+
+        if (field.required && !value) {
+          isValid = false;
+        } else if (field.type === "email" && value) {
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          isValid = emailRegex.test(value);
+        } else if (field.type === "tel" && value) {
+          const phoneRegex = /^01[0-9]{9}$/;
+          isValid = phoneRegex.test(value);
+        } else if (field.pattern && value) {
+          const regex = new RegExp(field.pattern);
+          isValid = regex.test(value);
+        } else if (field.type === "number" && value) {
+          const num = parseFloat(value);
+          if (field.min && num < parseFloat(field.min)) isValid = false;
+          if (field.max && num > parseFloat(field.max)) isValid = false;
+        } else if (field.minLength && value.length < field.minLength) {
+          isValid = false;
+        }
+
+        // Radio buttons
+        if (field.type === "radio") {
+          const radioGroup = document.querySelectorAll(
+            `input[name="${fieldName}"]`,
+          );
+          isValid = Array.from(radioGroup).some((radio) => radio.checked);
+        }
+
+        // Checkboxes (for terms)
+        if (field.type === "checkbox" && field.required) {
+          isValid = field.checked;
+        }
+
+        // File inputs
+        if (field.type === "file" && field.required) {
+          isValid = field.files.length > 0;
+        }
+
+        if (!isValid && errorMsg) {
+          field.classList.add("error");
+          errorMsg.classList.add("show");
+        } else if (value) {
+          field.classList.add("success");
+        }
+
+        return isValid;
+      }
+
+      // Real-time validation
+      form.querySelectorAll("input, select, textarea").forEach((field) => {
+        field.addEventListener("blur", () => validateField(field));
+        field.addEventListener("input", () => {
+          if (field.classList.contains("error")) {
+            validateField(field);
+          }
+        });
+      });
+
+      // Form Submit
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        // Validate all fields
+        let isFormValid = true;
+        const fields = form.querySelectorAll("input, select, textarea");
+
+        fields.forEach((field) => {
+          if (!validateField(field)) {
+            isFormValid = false;
+          }
+        });
+
+        // Check radio groups
+        const radioGroups = ["gender", "studySystem"];
+        radioGroups.forEach((groupName) => {
+          const radios = document.querySelectorAll(
+            `input[name="${groupName}"]`,
+          );
+          const errorMsg = document.querySelector(
+            `[data-error="${groupName}"]`,
+          );
+          const isChecked = Array.from(radios).some((radio) => radio.checked);
+
+          if (!isChecked) {
+            isFormValid = false;
+            if (errorMsg) errorMsg.classList.add("show");
+          } else {
+            if (errorMsg) errorMsg.classList.remove("show");
+          }
+        });
+
+        if (!isFormValid) {
+          // Scroll to first error
+          const firstError = form.querySelector(".error");
+          if (firstError) {
+            firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          return;
+        }
+
+        // Show loading state
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.classList.add("loading");
+        submitBtn.disabled = true;
+
+        // Simulate form submission
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+
+        // Hide loading state
+        submitBtn.classList.remove("loading");
+        submitBtn.disabled = false;
+
+        // Show success modal
+        modal.classList.add("show");
+
+        // Get form data
+        const formData = new FormData(form);
+        console.log("Form Data:", Object.fromEntries(formData));
+      });
+
+      // Reset form
+      form.addEventListener("reset", () => {
+        // Clear all error messages
+        document.querySelectorAll(".error-message").forEach((msg) => {
+          msg.classList.remove("show");
+        });
+
+        // Clear all field states
+        document
+          .querySelectorAll(".form-input, .form-select, .form-textarea")
+          .forEach((field) => {
+            field.classList.remove("error", "success");
+          });
+
+        // Clear file names
+        document.querySelectorAll(".file-name").forEach((name) => {
+          name.classList.remove("show");
+        });
+
+        // Reset radio/checkbox selections
+        document
+          .querySelectorAll(".radio-item, .checkbox-item")
+          .forEach((item) => {
+            item.classList.remove("selected");
+          });
+
+        // Reset range value display
+        englishLevelValue.textContent = "متوسط";
+      });
+
+      // Close modal
+      function closeModal() {
+        modal.classList.remove("show");
+        form.reset();
+      }
+
+      // Close modal on outside click
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+    </script>
+  </body>
+</html>
